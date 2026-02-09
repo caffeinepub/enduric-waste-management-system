@@ -1,0 +1,76 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-replace-the-admin-households-page-placeholder-frontend-src-pages-admin-householdspage-tsx-with-a-working-households-management-ui-that-lets-admin-users-list-create-edit-and-delete-households-using-the-existing-backend-household-apis-addhousehold-updatehousehold-deletehousehold-gethousehold-listallhouseholds-gethouseholdsbyward",
+      "featureTitle": "Replace the Admin > Households page placeholder (frontend/src/pages/admin/HouseholdsPage.tsx) with a working households management UI that lets Admin users list, create, edit, and delete households using the existing backend household APIs (addHousehold, updateHousehold, deleteHousehold, getHousehold, listAllHouseholds, getHouseholdsByWard).",
+      "files": [
+        "frontend/src/components/admin/HouseholdFormDialog.tsx",
+        "frontend/src/hooks/useHouseholds.ts",
+        "frontend/src/pages/admin/HouseholdsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-basic-households-list-usability-features-to-the-admin-households-page-search-and-ward-filtering-and-navigation-to-a-household-detail-page",
+      "featureTitle": "Add basic households list usability features to the Admin > Households page: search and ward filtering, and navigation to a household detail page.",
+      "files": [
+        "frontend/src/hooks/useWards.ts",
+        "frontend/src/pages/admin/HouseholdsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-replace-the-admin-household-detail-placeholder-frontend-src-pages-admin-householddetailpage-tsx-with-a-working-detail-view-that-loads-a-household-by-route-param-householdid-and-displays-its-fields-and-includes-a-scannable-qr-code-for-the-household-with-browser-download-print-support",
+      "featureTitle": "Replace the Admin household detail placeholder (frontend/src/pages/admin/HouseholdDetailPage.tsx) with a working detail view that loads a household by route param householdId and displays its fields, and includes a scannable QR code for the household with browser download/print support.",
+      "files": [
+        "frontend/src/pages/admin/HouseholdDetailPage.tsx",
+        "frontend/src/utils/printQr.ts",
+        "frontend/src/utils/qrCode.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

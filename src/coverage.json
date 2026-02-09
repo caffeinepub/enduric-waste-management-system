@@ -1,0 +1,77 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T15:13:55.288Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-15",
+        "summary": "Replace the Admin > Households page placeholder (frontend/src/pages/admin/HouseholdsPage.tsx) with a working households management UI that lets Admin users list, create, edit, and delete households using the existing backend household APIs (addHousehold, updateHousehold, deleteHousehold, getHousehold, listAllHouseholds, getHouseholdsByWard).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/admin/HouseholdsPage.tsx",
+          "frontend/src/components/admin/HouseholdFormDialog.tsx",
+          "frontend/src/hooks/useHouseholds.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/admin/HouseholdsPage.tsx",
+          "frontend/src/components/admin/HouseholdFormDialog.tsx",
+          "frontend/src/hooks/useHouseholds.ts"
+        ]
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Add basic households list usability features to the Admin > Households page: search and ward filtering, and navigation to a household detail page.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/admin/HouseholdsPage.tsx",
+          "frontend/src/hooks/useWards.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/admin/HouseholdsPage.tsx",
+          "frontend/src/hooks/useWards.ts"
+        ]
+      },
+      {
+        "id": "REQ-17",
+        "summary": "Replace the Admin household detail placeholder (frontend/src/pages/admin/HouseholdDetailPage.tsx) with a working detail view that loads a household by route param householdId and displays its fields, and includes a scannable QR code for the household with browser download/print support.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/admin/HouseholdDetailPage.tsx",
+          "frontend/src/utils/qrCode.ts",
+          "frontend/src/utils/printQr.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/admin/HouseholdDetailPage.tsx",
+          "frontend/src/utils/qrCode.ts",
+          "frontend/src/utils/printQr.ts"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "build-template/README.md",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/components/admin/HouseholdFormDialog.tsx",
+    "frontend/src/hooks/useHouseholds.ts",
+    "frontend/src/hooks/useWards.ts",
+    "frontend/src/pages/admin/HouseholdDetailPage.tsx",
+    "frontend/src/pages/admin/HouseholdsPage.tsx",
+    "frontend/src/utils/printQr.ts",
+    "frontend/src/utils/qrCode.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

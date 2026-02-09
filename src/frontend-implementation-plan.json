@@ -1,0 +1,86 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Admin Households module (CRUD, list usability, detail + QR download/print)",
+  "requirements": [
+    {
+      "id": "REQ-15",
+      "summary": "Implement Admin households CRUD UI on /admin/households using existing backend household functions, with friendly error handling and English UI text.",
+      "acceptanceCriteria": [
+        "As an Admin, visiting /admin/households shows a table (or list) of households populated from backend.listAllHouseholds().",
+        "The page provides an 'Add Household' action that opens a form with fields: householdId, wardNo, ownerName, mobileNo, propertyType, userCategory (Residential/Commercial).",
+        "The page supports editing an existing household by pre-filling the same form and saving via backend.updateHousehold(householdId, household).",
+        "The page supports deleting a household with a confirmation step and calls backend.deleteHousehold(householdId), then refreshes the list.",
+        "All user-facing text on this page is in English.",
+        "Errors from failed mutations/queries are displayed in a user-friendly way (e.g., inline alert/toast) without crashing the page."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/HouseholdsPage.tsx",
+          "operation": "modify",
+          "description": "Replace the placeholder with a working households management UI: load households via useBackendQuery(actor.listAllHouseholds), render a table/list, and wire actions for Add/Edit/Delete. Use shadcn-ui building blocks (e.g., Card, Table, Button, Dialog, Input, Select, AlertDialog) to implement the form dialog and delete confirmation. Display mutation/query errors using a user-friendly toast/alert pattern (e.g., sonner). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/HouseholdFormDialog.tsx",
+          "operation": "create",
+          "description": "Add a reusable dialog component for creating/editing households with validated inputs for householdId, wardNo, ownerName, mobileNo, propertyType, and userCategory (Residential/Commercial). Ensure edit mode disables householdId (ID) changes and pre-fills values. Use shadcn-ui Dialog/Form primitives to keep UI consistent. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useHouseholds.ts",
+          "operation": "create",
+          "description": "Create frontend hooks to encapsulate household queries/mutations using existing useBackendQuery/useBackendMutation: listAllHouseholds, addHousehold, updateHousehold, deleteHousehold, plus shared invalidation keys and consistent error mapping for UI display."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Add ward filter, text search, and navigation to household detail page from the households list with responsive layout.",
+      "acceptanceCriteria": [
+        "The households list can be filtered by ward (ward dropdown populated from backend.listWards()).",
+        "The households list supports a simple text search over householdId and ownerName (client-side filtering is acceptable).",
+        "Each household row has a 'View' (or clickable row) that navigates to /admin/households/$householdId.",
+        "The UI remains accessible and usable on smaller screens (responsive layout)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/HouseholdsPage.tsx",
+          "operation": "modify",
+          "description": "Add list usability features: ward dropdown populated via backend.listWards(), client-side text search over householdId/ownerName, and a View action (or row link) navigating to /admin/households/$householdId using the router Link. Adjust layout for small screens (e.g., stacked filters, horizontal scroll on table, or responsive card rows) while keeping all labels in English. Use shadcn-ui Input/Select/Button components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useWards.ts",
+          "operation": "create",
+          "description": "Create a small hook that fetches wards via useBackendQuery(actor.listWards) and provides derived options for ward filtering (including an 'All wards' option handled in UI)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Implement Admin household detail view with field display, not-found state, and QR code rendering for householdId including download and print support.",
+      "acceptanceCriteria": [
+        "Visiting /admin/households/<householdId> loads the household via backend.getHousehold(householdId) and shows the household fields (householdId, wardNo, ownerName, mobileNo, propertyType, userCategory).",
+        "If the householdId is not found, the page shows an English 'not found' state with a way to return to the households list.",
+        "A QR code is rendered that encodes the householdId (and is clearly labeled in English).",
+        "The page provides a way to download the QR code image (e.g., PNG) from the browser.",
+        "The page provides a way to print the QR code from the browser (e.g., print button that opens the print dialog for a QR-only view)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/HouseholdDetailPage.tsx",
+          "operation": "modify",
+          "description": "Replace the placeholder with a working detail view: read householdId from route params, load via useBackendQuery(actor.getHousehold), render a not-found state with a back link to /admin/households, and display all required fields in English. Render a scannable QR code encoding the householdId (labeled clearly). Add buttons to download the QR as a PNG (via canvas->dataURL/Blob) and to print a QR-only view (open a new window/document or a print-focused section and invoke window.print). Use shadcn-ui Card/Button components for consistent UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/qrCode.ts",
+          "operation": "create",
+          "description": "Add a small, dependency-free QR rendering utility (e.g., generate a QR module matrix for a basic QR version/error correction suitable for short text like householdId, and render it to canvas/SVG). Expose helpers to render to a canvas and to export as PNG for browser download."
+        },
+        {
+          "path": "frontend/src/utils/printQr.ts",
+          "operation": "create",
+          "description": "Add a helper for print support that takes a label + QR image (data URL) and opens a minimal print-friendly document/view, then triggers the browser print dialog, ensuring the QR is large and high-contrast."
+        }
+      ]
+    }
+  ]
+}

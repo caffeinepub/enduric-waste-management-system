@@ -1,0 +1,230 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Enduric Waste Management System for Nagar Panchayat: a Flutter mobile app (Supervisor/Safai Mitra), Node/Express + MySQL backend, and React admin dashboard with role-based access; modules include household barcode scanning for collection tracking, MRF and wet-waste processing, IEC activities, vehicle tracking, reporting, and security controls.",
+  "architectural_notes": [
+    "Mobile app: Flutter (Android first priority) with QR/barcode scanning, GPS, and camera integration.",
+    "Backend: Node.js + Express API with MySQL database.",
+    "Admin panel: React.js web dashboard with role-based access control.",
+    "Hosting target: cloud (AWS/DigitalOcean/Azure) with daily backups and security controls.",
+    "Reporting exports required: PDF and Excel."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-an-mvp-web-application-for-the-enduric-waste-management-system-nagar-panchayat-level-using-the-provided-react-motoko-template-focusing-on-core-data-entry-and-monitoring-workflows-admin-supervisor-safai-mitra",
+      "title": "Create an MVP web application for the “Enduric Waste Management System” (Nagar Panchayat level) using the provided React + Motoko template, focusing on core data entry and monitoring workflows (Admin, Supervisor, Safai Mitra).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-authentication-using-internet-identity-and-enforce-role-based-access-control-for-three-roles-admin-supervisor-and-safai-mitra-including-an-admin-only-capability-to-assign-roles-to-principals",
+      "title": "Implement authentication using Internet Identity and enforce role-based access control for three roles: Admin, Supervisor, and Safai Mitra, including an Admin-only capability to assign roles to principals.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-admin-module-for-managing-wards-and-households-including-creating-editing-listing-wards-and-households-with-the-following-household-fields-at-minimum-householdid-wardno-ownername-mobileno-propertytype-usercategory-residential-commercial",
+      "title": "Add Admin module for managing Wards and Households, including creating/editing/listing wards and households with the following household fields at minimum: householdId, wardNo, ownerName, mobileNo, propertyType, userCategory (Residential/Commercial).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-a-unique-scannable-qr-code-for-each-household-and-display-it-in-the-admin-ui-and-household-detail-view-also-allow-downloading-printing-the-qr-code-from-the-browser",
+      "title": "Generate a unique scannable QR code for each Household and display it in the Admin UI and Household detail view; also allow downloading/printing the QR code from the browser.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-door-to-door-collection-module-allow-safai-mitra-to-select-scan-a-household-qr-code-camera-based-scan-if-supported-by-browser-otherwise-manual-entry-capture-timestamp-automatically-optionally-capture-gps-location-via-browser-geolocation-if-permission-granted-and-record-waste-status-as-wet-collected-dry-collected-mixed-waste-not-given-with-optional-photo-upload",
+      "title": "Implement Door-to-Door Collection module: allow Safai Mitra to select/scan a household QR code (camera-based scan if supported by browser; otherwise manual entry), capture timestamp automatically, optionally capture GPS location via browser geolocation (if permission granted), and record waste status as Wet Collected / Dry Collected / Mixed Waste / Not Given, with optional photo upload.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-safai-mitra-daily-task-list-and-end-day-submission-flow-show-households-for-the-assigned-ward-s-or-a-selectable-ward-if-not-assigned-show-which-households-have-been-visited-today-and-allow-submitting-the-day-to-lock-edit-protect-today-s-entries-for-that-safai-mitra-admin-can-still-override",
+      "title": "Add Safai Mitra “Daily Task List” and “End Day Submission” flow: show households for the assigned ward(s) (or a selectable ward if not assigned), show which households have been visited today, and allow submitting the day to lock/edit-protect today’s entries for that Safai Mitra (Admin can still override).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-supervisor-module-views-for-ward-wise-monitoring-collection-percentage-by-ward-for-a-selected-date-missed-household-list-safai-mitra-attendance-based-on-activity-end-day-submission-and-an-approval-queue-for-mrf-entries-approve-reject-with-notes",
+      "title": "Implement Supervisor module views for ward-wise monitoring: collection percentage by ward for a selected date, missed household list, Safai Mitra attendance (based on activity/end-day submission), and an approval queue for MRF entries (approve/reject with notes).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-mrf-centre-module-data-entry-reporting-allow-creating-dry-waste-inward-entries-with-category-breakdown-plastic-paper-metal-glass-e-waste-automatically-compute-and-store-stock-balances-and-record-sales-with-buyer-details-and-revenue-tracking",
+      "title": "Implement MRF Centre module (data entry + reporting): allow creating dry waste inward entries with category breakdown (Plastic, Paper, Metal, Glass, E-waste), automatically compute and store stock balances, and record sales with buyer details and revenue tracking.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-wet-waste-processing-module-daily-wet-waste-received-entry-compost-production-entry-compost-stock-balance-compost-sale-records-and-machine-downtime-logs",
+      "title": "Implement Wet Waste Processing module: daily wet waste received entry, compost production entry, compost stock balance, compost sale records, and machine downtime logs.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-iec-activity-module-create-list-iec-activities-with-activity-name-location-date-number-of-participants-awareness-category-and-photo-uploads",
+      "title": "Implement IEC Activity module: create/list IEC activities with activity name, location, date, number of participants, awareness category, and photo uploads.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-vehicle-module-as-a-non-real-time-logging-feature-allow-recording-vehicle-trip-records-date-vehicle-identifier-start-end-route-notes-fuel-entries-and-optional-location-points-provide-basic-filtering-and-summaries",
+      "title": "Implement Vehicle module as a non-real-time logging feature: allow recording vehicle trip records (date, vehicle identifier, start/end, route notes), fuel entries, and optional location points; provide basic filtering and summaries.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-admin-dashboard-with-key-kpis-total-households-today-collection-total-wet-collected-today-total-dry-collected-today-mrf-revenue-month-to-date-compost-stock-and-active-workers-signed-in-active-today",
+      "title": "Create an Admin dashboard with key KPIs: total households, today collection %, total wet collected (today), total dry collected (today), MRF revenue (month-to-date), compost stock, and active workers (signed-in/active today).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-reporting-section-that-supports-ward-wise-collection-reports-and-exports-data-to-csv-for-download-as-a-substitute-for-pdf-excel-include-at-minimum-ward-wise-collection-by-date-range-and-safai-mitra-performance-scans-per-day-missed-households",
+      "title": "Implement a Reporting section that supports ward-wise collection reports and exports data to CSV for download (as a substitute for PDF/Excel). Include at minimum: ward-wise collection % by date range and Safai Mitra performance (scans per day, missed households).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-consistent-distinctive-visual-theme-across-the-ui-layout-typography-colors-components-suitable-for-a-civic-sanitation-operations-dashboard-avoid-blue-purple-as-the-primary-palette",
+      "title": "Apply a consistent, distinctive visual theme across the UI (layout, typography, colors, components) suitable for a civic sanitation operations dashboard; avoid blue/purple as the primary palette.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-admin-households-page-placeholder-frontend-src-pages-admin-householdspage-tsx-with-a-working-households-management-ui-that-lets-admin-users-list-create-edit-and-delete-households-using-the-existing-backend-household-apis-addhousehold-updatehousehold-deletehousehold-gethousehold-listallhouseholds-gethouseholdsbyward",
+      "title": "Replace the Admin > Households page placeholder (frontend/src/pages/admin/HouseholdsPage.tsx) with a working households management UI that lets Admin users list, create, edit, and delete households using the existing backend household APIs (addHousehold, updateHousehold, deleteHousehold, getHousehold, listAllHouseholds, getHouseholdsByWard).",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-households-list-usability-features-to-the-admin-households-page-search-and-ward-filtering-and-navigation-to-a-household-detail-page",
+      "title": "Add basic households list usability features to the Admin > Households page: search and ward filtering, and navigation to a household detail page.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-admin-household-detail-placeholder-frontend-src-pages-admin-householddetailpage-tsx-with-a-working-detail-view-that-loads-a-household-by-route-param-householdid-and-displays-its-fields-and-includes-a-scannable-qr-code-for-the-household-with-browser-download-print-support",
+      "title": "Replace the Admin household detail placeholder (frontend/src/pages/admin/HouseholdDetailPage.tsx) with a working detail view that loads a household by route param householdId and displays its fields, and includes a scannable QR code for the household with browser download/print support.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Set up core platform: Flutter Android app + Node/Express API + MySQL DB + React admin panel",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement role-based access with OTP login for Admin, Supervisor, and Safai Mitra",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Admin module: manage wards/households and generate unique household barcodes/QR codes",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Door-to-door collection module: barcode scan, GPS+timestamp capture, waste type status, missed-household alerts, route mapping",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Supervisor module: ward monitoring, attendance, collection status %, missed household reports, approve MRF entries, vehicle GPS tracking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Safai Mitra module: daily task list, scan household, mark wet/dry/mixed/not given, optional photo, end-day submission",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "MRF centre module: dry waste inward, segregation categories, stock balance, sales, buyer details, revenue tracking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Wet waste processing module: daily received, compost production/stock/sales, machine downtime tracking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "IEC activity module: activity details, participants, photos, awareness category",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Vehicle tracking module: live GPS tracking, route monitoring, fuel entry, trip records",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Reporting system + dashboard KPIs with PDF/Excel exports (ward-wise, performance, revenue, processing, IEC, complaints)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Security/ops: data encryption, daily backup, cloud hosting setup; prepare for future integrations (citizen complaints, property tax, Swachh Bharat, RFID, weighbridge)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "ENDURIC WASTE MANAGEMENT SYSTEM",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

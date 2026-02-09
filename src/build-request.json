@@ -1,0 +1,92 @@
+{
+  "kind": "build_request",
+  "title": "Implement Admin Households module (CRUD + detail view + QR code)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-15",
+      "text": "Replace the Admin > Households page placeholder (frontend/src/pages/admin/HouseholdsPage.tsx) with a working households management UI that lets Admin users list, create, edit, and delete households using the existing backend household APIs (addHousehold, updateHousehold, deleteHousehold, getHousehold, listAllHouseholds, getHouseholdsByWard).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Move to next module"
+        ]
+      },
+      "acceptanceCriteria": [
+        "As an Admin, visiting /admin/households shows a table (or list) of households populated from backend.listAllHouseholds().",
+        "The page provides an 'Add Household' action that opens a form with fields: householdId, wardNo, ownerName, mobileNo, propertyType, userCategory (Residential/Commercial).",
+        "The page supports editing an existing household by pre-filling the same form and saving via backend.updateHousehold(householdId, household).",
+        "The page supports deleting a household with a confirmation step and calls backend.deleteHousehold(householdId), then refreshes the list.",
+        "All user-facing text on this page is in English.",
+        "Errors from failed mutations/queries are displayed in a user-friendly way (e.g., inline alert/toast) without crashing the page."
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Add basic households list usability features to the Admin > Households page: search and ward filtering, and navigation to a household detail page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Move to next module"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The households list can be filtered by ward (ward dropdown populated from backend.listWards()).",
+        "The households list supports a simple text search over householdId and ownerName (client-side filtering is acceptable).",
+        "Each household row has a 'View' (or clickable row) that navigates to /admin/households/$householdId.",
+        "The UI remains accessible and usable on smaller screens (responsive layout)."
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Replace the Admin household detail placeholder (frontend/src/pages/admin/HouseholdDetailPage.tsx) with a working detail view that loads a household by route param householdId and displays its fields, and includes a scannable QR code for the household with browser download/print support.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Move to next module"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visiting /admin/households/<householdId> loads the household via backend.getHousehold(householdId) and shows the household fields (householdId, wardNo, ownerName, mobileNo, propertyType, userCategory).",
+        "If the householdId is not found, the page shows an English 'not found' state with a way to return to the households list.",
+        "A QR code is rendered that encodes the householdId (and is clearly labeled in English).",
+        "The page provides a way to download the QR code image (e.g., PNG) from the browser.",
+        "The page provides a way to print the QR code from the browser (e.g., print button that opens the print dialog for a QR-only view)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend must not edit files under frontend/src/components/ui, frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, or frontend/src/main.tsx (compose instead of modifying immutable paths).",
+    "Backend must remain a single Motoko actor in backend/main.mo; only introduce backend/migration.mo if a state upgrade is required.",
+    "Use English for all user-facing text."
+  ],
+  "nonGoals": [
+    "Implementing Door-to-Door Collection scanning/camera flow on this iteration.",
+    "Implementing Supervisor/Safai Mitra modules beyond navigation links already present.",
+    "Changing authentication or role-based access control behavior.",
+    "Adding external databases or third-party services."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

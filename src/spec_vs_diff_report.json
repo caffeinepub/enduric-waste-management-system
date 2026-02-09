@@ -1,0 +1,38 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T15:13:55.285Z",
+  "summary": "Implemented Admin Households CRUD UI with dialog form, query/mutation hooks, ward options hook, and a Household detail page including QR rendering plus download/print utilities. However, the QR implementation appears to be a simplified/non-standard generator that may not produce reliably scannable QR codes, and the detail not-found state includes an emoji (non-English-only UI text constraint for REQ-17).",
+  "missing_requirements": [
+    {
+      "id": "REQ-17",
+      "requirement": "A scannable QR code is rendered that encodes the householdId.",
+      "reason": "The diff shows a custom 'simple QR code generator' with explicitly simplified encoding and no Reed–Solomon error correction, which may not produce a standards-compliant/scannable QR code as required.",
+      "evidence": [
+        "frontend/src/utils/qrCode.ts",
+        "frontend/src/pages/admin/HouseholdDetailPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "requirement": "If the householdId is not found, the page shows an English 'not found' state.",
+      "reason": "The not-found UI includes an emoji (\"🔍\"), which is user-facing content that is not English text-only.",
+      "evidence": [
+        "frontend/src/pages/admin/HouseholdDetailPage.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.66,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/components/admin/HouseholdFormDialog.tsx",
+    "frontend/src/hooks/useHouseholds.ts",
+    "frontend/src/hooks/useWards.ts",
+    "frontend/src/pages/admin/HouseholdDetailPage.tsx",
+    "frontend/src/pages/admin/HouseholdsPage.tsx",
+    "frontend/src/utils/printQr.ts",
+    "frontend/src/utils/qrCode.ts",
+    "project_state.json"
+  ]
+}
